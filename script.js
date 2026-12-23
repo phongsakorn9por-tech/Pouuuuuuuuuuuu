@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'smart_timetable_th_data_v1';
+  const STORAGE_KEY = 'smart_timetable_th_data_v2';
   const CHECKS_KEY = 'smart_timetable_th_checks_v1';
 
   const THAI_DAYS = [
@@ -71,12 +71,12 @@
   function createDefaultData() {
     const timeSlots = [
       { id: 'slot-p1', type: 'class', period: 1, label: 'คาบ 1', start: '08:20', end: '09:10' },
-      { id: 'slot-b1', type: 'break', period: null, label: 'พัก', start: '09:10', end: '09:25' },
+      { id: 'slot-b1', type: 'break', period: null, label: 'พักระหว่างชั่วโมง', start: '09:10', end: '09:25' },
       { id: 'slot-p2', type: 'class', period: 2, label: 'คาบ 2', start: '09:25', end: '10:15' },
       { id: 'slot-p3', type: 'class', period: 3, label: 'คาบ 3', start: '10:15', end: '11:05' },
       { id: 'slot-p4', type: 'class', period: 4, label: 'คาบ 4', start: '11:05', end: '11:55' },
-      { id: 'slot-lunch', type: 'break', period: null, label: 'พักกลางวัน', start: '11:55', end: '12:45' },
-      { id: 'slot-act', type: 'activity', period: null, label: 'กิจกรรม', start: '12:45', end: '13:00' },
+      { id: 'slot-lunch', type: 'break', period: null, label: 'พักรับประทานอาหารกลางวัน', start: '11:55', end: '12:45' },
+      { id: 'slot-act', type: 'activity', period: null, label: 'กิจกรรมนั่งสมาธิ อบรมจริยธรรม รักการอ่าน', start: '12:45', end: '13:00' },
       { id: 'slot-p5', type: 'class', period: 5, label: 'คาบ 5', start: '13:00', end: '13:50' },
       { id: 'slot-p6', type: 'class', period: 6, label: 'คาบ 6', start: '13:50', end: '14:40' },
       { id: 'slot-p7', type: 'class', period: 7, label: 'คาบ 7', start: '14:40', end: '15:30' }
@@ -85,7 +85,7 @@
     const subjects = [
       {
         id: 'sub-history',
-        name: 'ประวัติศาสตร์/หน้าที่พลเมือง',
+        name: 'ประวัติฯ/หน้าที่ฯ',
         color: '#D97706',
         books: [
           { id: 'bk-hist-1', title: 'หนังสือประวัติศาสตร์/หน้าที่พลเมือง' },
@@ -139,7 +139,7 @@
       },
       {
         id: 'sub-math-adv',
-        name: 'คณิตศาสตร์เพิ่มเติม',
+        name: 'คณิตฯ เพิ่มเติม',
         color: '#1D4ED8',
         books: [
           { id: 'bk-matha-1', title: 'หนังสือคณิตศาสตร์เพิ่มเติม' },
@@ -253,7 +253,7 @@
       },
       {
         id: 'sub-guidance',
-        name: 'แนะแนว/ต้านทุจริต',
+        name: 'แนะแนว/ต้านทุจริตฯ',
         color: '#64748B',
         books: [
           { id: 'bk-gui-1', title: 'สมุดแนะแนว/ต้านทุจริต' }
@@ -306,8 +306,8 @@
         'slot-p2': 'sub-math-adv',
         'slot-p3': 'sub-chemistry',
         'slot-p4': 'sub-chemistry',
-        'slot-p5': 'sub-science',
-        'slot-p6': 'sub-health',
+        'slot-p5': 'sub-physics',
+        'slot-p6': 'sub-biology',
         'slot-p7': 'sub-guidance'
       },
       // วันศุกร์

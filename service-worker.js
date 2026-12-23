@@ -1,4 +1,4 @@
-const CACHE_NAME = 'smart-timetable-th-v1';
+const CACHE_NAME = 'smart-timetable-th-v2';
 const APP_ASSETS = [
   './',
   './index.html',
