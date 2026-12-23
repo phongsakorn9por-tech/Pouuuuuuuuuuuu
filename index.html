@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2563EB">
+  <meta name="description" content="ตารางเรียนอัจฉริยะ ตรวจสอบคาบเรียนปัจจุบัน เวลาที่เหลือ และรายการเตรียมหนังสือประจำวัน">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ตารางเรียน">
+  <title>ตารางเรียนอัจฉริยะ</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ส่วนหัวแสดงข้อมูลแอปแบบเรียบง่าย -->
+    <header class="app-header" id="app-header">
+      <div class="header-left">
+        <span class="header-brand">ตารางเรียนอัจฉริยะ</span>
+        <h1 class="header-title" id="header-date">กำลังโหลดวันที่...</h1>
+      </div>
+      <div class="header-clock" id="header-clock" aria-label="เวลาปัจจุบัน">--:--:--</div>
+    </header>
+
+    <!-- พื้นที่เนื้อหาหลัก -->
+    <main class="app-main" id="app-main">
+      <!-- หน้า 1: หน้าหลัก -->
+      <section class="page active" id="page-dashboard" aria-label="หน้าหลัก">
+        <div id="dashboard-hero"></div>
+        <div class="neighbor-grid" id="dashboard-neighbors"></div>
+        <div id="dashboard-book-shortcut"></div>
+        <div class="section-block">
+          <div class="section-header">
+            <h2 class="section-title" id="dashboard-list-title">ตารางเรียนที่เหลือของวันนี้</h2>
+            <span class="section-subtitle" id="dashboard-list-count"></span>
+          </div>
+          <div class="timeline-list" id="dashboard-remaining"></div>
+        </div>
+      </section>
+
+      <!-- หน้า 2: ตารางเรียน -->
+      <section class="page" id="page-timetable" aria-label="ตารางเรียน">
+        <div class="day-tabs" id="timetable-day-tabs" role="tablist" aria-label="เลือกวันเรียน"></div>
+        <div class="timetable-summary" id="timetable-summary"></div>
+        <div class="timeline-list" id="timetable-list"></div>
+      </section>
+
+      <!-- หน้า 3: เตรียมหนังสือ -->
+      <section class="page" id="page-books" aria-label="เตรียมหนังสือ">
+        <div class="day-tabs" id="books-day-tabs" role="tablist" aria-label="เลือกวันเตรียมหนังสือ"></div>
+        <div id="books-progress-card"></div>
+        <div class="books-list" id="books-list"></div>
+      </section>
+
+      <!-- หน้า 4: ตั้งค่า -->
+      <section class="page" id="page-settings" aria-label="ตั้งค่า">
+        <div class="settings-section">
+          <div class="settings-section-head">
+            <div>
+              <h2 class="section-title">จัดการรายวิชาและหนังสือ</h2>
+              <p class="section-desc">แก้ไขชื่อ สีประจำวิชา หรือรายการหนังสือที่ต้องเตรียม</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-add-subject">
+              <span class="btn-icon" aria-hidden="true">＋</span>
+              เพิ่มวิชา
+            </button>
+          </div>
+          <div class="settings-card" id="settings-subjects-list"></div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-head">
+            <div>
+              <h2 class="section-title">จัดตารางเรียนประจำวัน</h2>
+              <p class="section-desc">เลือกวิชาให้แต่ละคาบ ระบบจะรวมคาบซ้ำที่ติดกันให้อัตโนมัติ</p>
+            </div>
+          </div>
+          <div class="day-tabs day-tabs-compact" id="settings-day-tabs" role="tablist" aria-label="เลือกวันสำหรับแก้ตาราง"></div>
+          <div class="settings-card" id="settings-timetable-editor"></div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-head">
+            <div>
+              <h2 class="section-title">ช่วงเวลาเรียนและเวลาพัก</h2>
+              <p class="section-desc">ปรับเปลี่ยนเวลาเริ่ม–สิ้นสุด เพิ่มหรือลบเวลาพักและคาบเรียน</p>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" id="btn-add-slot">
+              <span class="btn-icon" aria-hidden="true">＋</span>
+              เพิ่มช่วงเวลา
+            </button>
+          </div>
+          <div class="settings-card" id="settings-slots-list"></div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-head">
+            <div>
+              <h2 class="section-title">ข้อมูลระบบ</h2>
+              <p class="section-desc">บันทึกข้อมูลอัตโนมัติในอุปกรณ์ของคุณ</p>
+            </div>
+          </div>
+          <div class="settings-card settings-info-card">
+            <div class="info-row">
+              <span>สถานะการทำงาน</span>
+              <span class="status-pill status-pill-ok" id="offline-status">พร้อมใช้งาน</span>
+            </div>
+            <div class="info-row">
+              <span>รุ่นแอปพลิเคชัน</span>
+              <span class="info-value">1.0</span>
+            </div>
+            <div class="info-divider"></div>
+            <button type="button" class="btn btn-danger-outline btn-block" id="btn-reset-default">
+              คืนค่าตารางเรียนเริ่มต้น
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- เมนูนำทางด้านล่าง -->
+    <nav class="bottom-nav" aria-label="เมนูหลัก">
+      <button type="button" class="nav-item active" data-page="dashboard" aria-current="page">
+        <span class="nav-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+            <path d="M9.5 21v-6h5v6"></path>
+          </svg>
+        </span>
+        <span class="nav-label">หน้าหลัก</span>
+      </button>
+
+      <button type="button" class="nav-item" data-page="timetable">
+        <span class="nav-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="17" rx="3"></rect>
+            <path d="M8 2v4M16 2v4M3 10h18"></path>
+            <path d="M8 14h2M14 14h2M8 18h2M14 18h2"></path>
+          </svg>
+        </span>
+        <span class="nav-label">ตารางเรียน</span>
+      </button>
+
+      <button type="button" class="nav-item" data-page="books">
+        <span class="nav-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            <path d="M9.5 9.5l2 2 4-4"></path>
+          </svg>
+        </span>
+        <span class="nav-label">เตรียมหนังสือ</span>
+      </button>
+
+      <button type="button" class="nav-item" data-page="settings">
+        <span class="nav-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </span>
+        <span class="nav-label">ตั้งค่า</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- หน้าต่างป๊อปอัป (Modal / Bottom Sheet) -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title">หัวข้อ</h3>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="ปิดหน้าต่าง">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- แถบแจ้งเตือนสั้น -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
